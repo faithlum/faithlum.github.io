@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capstone — Poster & Demo</title>
+  <!-- Neumorphic inspiration font: Space Grotesk -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="nav-content neuro-outset">
+        <div class="nav-title">Simflection</div>
+        <div class="nav-links">
+          <a class="nav-btn" href="#poster">Poster</a>
+          <a class="nav-btn" href="#demos">Demos</a>
+          <a class="nav-btn" href="#team">Team</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero with framed poster (neumorphic poster frame) -->
+    <section id="poster" class="hero" aria-label="Poster hero">
+      <div class="hero-content container">
+        <div class="poster-container neuro-outset">
+          <div class="poster-frame neuro-inset">
+            <!-- prefer PNG, fallback to JPG -->
+            <img src="assets/images/poster.png" onerror="this.onerror=null;this.src='assets/images/poster.jpg'" alt="Project poster">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos" class="container demos">
+      <div class="section-header">
+        <h2 class="section-title">Demos</h2>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-desc"><p>Our Shopify extension automatically adds virtual try-on to any store. Users generate their 3D body avatars by uploading a video to our mobile app. For each clothing item, clicking on the "try on" button allows them to view their recommended size and try-on visualization.</p></div>
+          <video controls preload="metadata" autoplay muted loop playsinline>
+            <source src="assets/videos/demo1.mp4" type="video/mp4">
+            Your browser does not support the video tag. <a href="assets/videos/demo1.mp4">Download demo1.mp4</a>
+          </video>
+        </div>
+
+        <div class="video-card">
+          <div class="video-desc"><p>The store's clothing items are automatically converted into 3D models using only a single 2D store photo by leveraging a deep learning method created by our team. These models can be viewed using Shopify's 3D viewer.</p></div>
+          <video controls preload="metadata" autoplay muted loop playsinline>
+            <source src="assets/videos/demo2.mp4" type="video/mp4">
+            Your browser does not support the video tag. <a href="assets/videos/demo2.mp4">Download demo2.mp4</a>
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="container team">
+      <div class="section-header">
+        <h2 class="section-title">Media</h2>
+      </div>
+      <!-- Large clickable screenshot card. Drop a file at assets/images/media-screenshot.png to use it. -->
+      <a class="screenshot-card" href="assets/images/media-screenshot.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/media-screenshot.png" alt="Media screenshot">
+        <div class="screenshot-caption">Open full screenshot</div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Built for GitHub Pages. Replace assets and update content as needed.</small>
+    </div>
+  </footer>
+  <script>
+    // Sample the poster image color and set --accent to match the poster's dominant color
+    (function(){
+      const img = document.querySelector('.poster-frame img');
+      const fallback = 'rgb(37,99,235)'; // blue fallback (#2563eb)
+      function applyColor([r,g,b]){
+        const rgb = `rgb(${r}, ${g}, ${b})`;
+        document.documentElement.style.setProperty('--accent', rgb);
+      }
+      function sample(){
+        if(!img) return;
+        try{
+          const w = 8, h = 8;
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const data = ctx.getImageData(0,0,w,h).data;
+          let r=0,g=0,b=0,c=0;
+          for(let i=0;i<data.length;i+=4){ r+=data[i]; g+=data[i+1]; b+=data[i+2]; c++; }
+          applyColor([Math.round(r/c), Math.round(g/c), Math.round(b/c)]);
+        }catch(e){
+          document.documentElement.style.setProperty('--accent', fallback);
+        }
+      }
+      if(img && img.complete){ sample(); }
+      if(img){ img.addEventListener('load', sample); }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Simple responsive styles for the capstone showcase */
+:root{ --max-width:1100px; --accent:#7c3aed; --muted:#666; --bg:#e0e5ec; --title-color:#E9F6FF; --title-font:'Space Grotesk' }
+*{box-sizing:border-box}
+body{font-family:'Space Grotesk',Poppins,Inter,Segoe UI,Arial,Helvetica,sans-serif;margin:0;color:#4a4a4a;line-height:1.5;background:var(--bg);overflow-x:hidden}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+
+/* Neumorphic helpers */
+.neuro-inset{box-shadow: inset 6px 6px 12px #a3b1c6, inset -6px -6px 12px #ffffff}
+.neuro-outset{box-shadow: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff}
+.neuro-outset-sm{box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff}
+.neuro-pressed{box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff}
+.neuro-hover:hover{box-shadow: 6px 6px 12px #a3b1c6, -6px -6px 12px #ffffff;transform:translateY(-2px)}
+.neuro-active{box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff}
+
+/* Nav (pill) */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1.5rem 0}
+.nav-container{max-width:1100px;margin:0 auto;padding:0 1rem}
+.nav-content{background:var(--bg);border-radius:9999px;padding:0.6rem 1rem;display:flex;align-items:center;justify-content:space-between}
+.nav-title{font-size:1.1rem;font-weight:700;color:var(--title-color);padding-left:0.5rem;font-family:var(--title-font), 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+.nav-links{display:flex;gap:0.5rem}
+.nav-btn{padding:0.4rem 1rem;border-radius:9999px;font-weight:500;font-size:0.9rem;background:var(--bg);border:none;color:#6a6a6a;cursor:pointer;text-decoration:none;transition:color .35s ease,transform .2s ease,box-shadow .35s ease}
+.nav-btn:hover{color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+
+/* Transition for title color when --accent is updated */
+.nav-title{transition:color .45s ease}
+
+/* Hero */
+.hero{min-height:80vh;display:flex;align-items:center;justify-content:center;padding-top:4.5rem}
+.hero-content{text-align:center;padding:2rem;width:100%}
+.hero-title{font-size:clamp(2rem,5vw,3.25rem);font-weight:700;color:#2b2b2b;margin:0 0 1rem}
+.hero-subtitle{font-size:1.05rem;color:#6a6a6a;max-width:52rem;margin:0 auto 2rem}
+
+/* Poster container/frame */
+.poster-container{background:var(--bg);border-radius:1.5rem;padding:1.25rem;max-width:900px;margin:0 auto}
+.poster-frame{border-radius:1rem;overflow:hidden;background:#fff}
+.poster-frame img{display:block;width:100%;height:auto;object-fit:cover}
+
+/* Large screenshot/card used in Media section */
+.screenshot-card{display:block;width:100%;max-width:1400px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 18px 48px rgba(16,24,40,0.08);background:#fff;text-decoration:none;min-height:72vh}
+.screenshot-card img{display:block;width:100%;height:100%;object-fit:cover}
+.screenshot-caption{padding:1rem;background:transparent;color:#334155;font-weight:600;text-align:center}
+
+.demos{padding:2rem 0}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:1.25rem}
+.video-grid video{width:100%;height:auto;border-radius:12px;background:#000;aspect-ratio:16/9;display:block}
+
+/* Ensure video corners are clipped on all browsers by hiding overflow on parent */
+.video-card, .video-card video{overflow:hidden}
+.video-card video{border-radius:12px}
+.note{display:none}
+
+/* Video card: description column + wide video */
+.video-card{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:1rem;align-items:center}
+.video-desc{color:var(--title-color);font-weight:500;padding:0.5rem 0;font-size:1rem}
+.video-desc p{margin:0;line-height:1.4}
+@media (max-width:860px){
+	.video-card{grid-template-columns:1fr}
+	.video-desc{order:-1;padding-bottom:0.75rem}
+}
+
+/* Section header style inspired by provided design */
+.section-header{text-align:center;padding:3.5rem 1rem 2rem}
+.section-pill{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1.2rem;border-radius:9999px;background:var(--bg);color:#334155;font-weight:600;margin-bottom:1rem}
+.section-pill .pill-icon{display:inline-block;width:1rem;height:1rem;border-radius:50%;background:transparent;color:var(--accent);font-size:0.95rem}
+.section-title{font-size:clamp(2.25rem,6vw,3.5rem);color:var(--title-color);margin:0 0 .6rem;font-weight:700;font-family:var(--title-font), 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+.section-subtitle{color:#475569;max-width:820px;margin:0 auto;font-size:1.05rem}
+
+.team{padding:2rem 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:6px;border:1px solid #eee}
+.team-main{width:100%;height:360px;object-fit:cover;border-radius:6px;border:1px solid #eee}
+.gallery .process{height:180px}
+
+.site-footer{padding:1rem 0;background:var(--bg);border-top:1px solid rgba(0,0,0,0.04);text-align:center}
+
+@media (prefers-color-scheme:dark){body{background:#071029;color:#dbeafe} .nav-content, .poster-container{background:#07182a} .poster-frame{background:#0b1220}}
